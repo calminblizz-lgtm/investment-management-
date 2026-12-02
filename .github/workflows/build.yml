@@ -1,8 +1,6 @@
 name: Build APK
 
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   build:
@@ -17,6 +15,10 @@ jobs:
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           mv MainActivity.java app/src/main/java/com/moneygrowth/app/MainActivity.java
           mv index.html app/src/main/assets/index.html
+          mkdir -p app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+          mv ic_background.xml app/src/main/res/drawable/ic_background.xml
+          mv ic_foreground.xml app/src/main/res/drawable/ic_foreground.xml
+          mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
